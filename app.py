@@ -18,17 +18,21 @@ with tab:
     st.write("Enter a message to predict if it's SPAM or NOT SPAM")
 
     text = st.text_area("Enter your sentence for prediction", "Congratulations!! you just won 500k, call 991 to claim your prize now")
+
     ps = PorterStemmer()
     stop_words = set(stopwords.words("english"))
     stop_words.discard("not")
 
-    def predict_review(new_message):
+    def clean_message(new_message):
         new_message = re.sub("[^a-zA-Z]", " ", new_message)
         new_message = new_message.lower().split()
         new_message = [ps.stem(word) for word in new_message if word not in stop_words]
         new_message = " ".join(new_message)
 
-    vectorized_text = vectorizer.transform([text])
+        return new_message
+
+    cleaned_text = clean_message(text)
+    vectorized_text = vectorizer.transform([cleaned_text])
 
     if st.button("Check message"):
         prediction = model.predict(vectorized_text)[0]
