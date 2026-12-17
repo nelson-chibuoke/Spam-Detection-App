@@ -44,9 +44,9 @@ with tab:
             with st.spinner('Evaluating message...'):
                 # result = model()(text)
                 if prediction == 1:
-                    st.success(f'Spam: {probability:.0%}')
+                    st.success(f'Spam (Confidence Score: {probability:.0%})')
                 elif prediction == 0:
-                    st.success(f'Not Spam: {probability:.0%}')
+                    st.success(f'Not Spam (Confidence Score: {1 - probability:.0%})')
                 else:
                     print("Error Predicting text")
                 
